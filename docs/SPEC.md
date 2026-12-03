@@ -67,19 +67,22 @@ collectors and analysis modules remain placeholders.
   relationships; only a salted hash may represent an author in processed data;
   tests mock PRAW and do not access the network.
 
-### `collectors/dockets.py`
+### `collectors/dockets.py` (optional stretch)
 
-- **Purpose:** Collect relevant public regulatory or legal docket documents,
-  if a suitable public source is identified.
-- **Inputs:** Configured public docket source, NECEC search terms, date range,
-  and checkpoint state.
+- **Purpose:** Optional future collection of relevant public regulatory or
+  legal docket documents. Docket collection is out of the initial pipeline
+  scope.
+- **Inputs:** None for the initial pipeline. A future implementation requires
+  an explicitly selected public docket source, search terms, date range, and
+  checkpoint state.
 - **Outputs:** Raw docket records with available title, URL, date, and extracted
   public text.
 - **Key edge cases:** Source-specific pagination; inaccessible or scanned
   documents; duplicate filings; unavailable metadata; source/API changes.
-- **Acceptance criteria:** Only public, permitted materials are collected;
-  collection resumes from checkpoints; inaccessible text retains metadata;
-  source-specific behavior and failure paths have offline fixture tests.
+- **Acceptance criteria (if implemented):** Only public, permitted materials
+  are collected; collection resumes from checkpoints; inaccessible text
+  retains metadata; source-specific behavior and failure paths have offline
+  fixture tests.
 
 ### `normalize.py`
 
@@ -98,15 +101,18 @@ collectors and analysis modules remain placeholders.
 ### `dedupe.py`
 
 - **Purpose:** Remove exact and near-duplicate records without discarding
-  unrelated items.
+  unrelated items. First group exact duplicates by a stable content hash, then
+  apply MinHash/LSH from `datasketch` to word shingles.
 - **Inputs:** Normalized records, with source and stable IDs.
 - **Outputs:** A deterministic set/list of retained records and any duplicate
   linkage needed for auditability.
 - **Key edge cases:** Identical text with different URLs; syndicated articles;
-  short generic texts; empty text; repeated records across restarts.
-- **Acceptance criteria:** Exact duplicate handling is deterministic and does
-  not merge unrelated short records; retained IDs and provenance are stable;
-  tests use fixtures for exact, near, and non-duplicate records.
+  short generic texts; empty text; repeated records across restarts; LSH false
+  positives/negatives around the configured similarity threshold.
+- **Acceptance criteria:** Exact hashing runs before MinHash/LSH; similarity
+  threshold is configurable and defaults to `0.85`; the first-seen record is
+  retained and each duplicate cluster is logged; retained IDs and provenance
+  are stable; tests use fixtures for exact, near, and non-duplicate records.
 
 ### `relevance.py`
 
@@ -124,18 +130,34 @@ collectors and analysis modules remain placeholders.
 - **Purpose:** Label relevance, stance toward NECEC, aspects, confidence, and a
   short debugging rationale with an LLM.
 - **Inputs:** Normalized record; model and prompt version; bounded concurrency
-  and retry configuration; response cache.
+  and retry configuration; SQLite response cache.
 - **Outputs:** A `Label` instance validated from strict JSON, stored in the
   response cache.
 - **Key edge cases:** Invalid JSON; missing/extra keys; invalid enum values;
   confidence outside `[0, 1]`; provider failure; retries exhausted; cache hit;
   irrelevant text; mixed arguments or sentiment unrelated to the project.
-- **Acceptance criteria:** Responses are parsed and validated by Pydantic;
-  parse/validation failures retry only up to the configured cap; concurrent
-  requests remain bounded; each model response is cached under the tuple
-  `(model, prompt_version, record_id)` and cache hits avoid another LLM call;
-  tests use recorded/mock responses and cover valid, invalid, retry, and cache
-  paths.
+- **Acceptance criteria:** A small `LLMClient` protocol isolates provider I/O.
+  The initial provider implementation uses the OpenAI Responses API through
+  `httpx` and reads `OPENAI_API_KEY` from the environment. Responses are parsed
+  and validated by Pydantic; parse/validation failures retry only up to the
+  configured cap; concurrent requests remain bounded; a SQLite database at
+  `data/processed/llm_cache.sqlite3` stores the raw JSON response under the
+  composite key `(model, prompt_version, record_id)`; cache hits avoid another
+  LLM call and cached responses are still validated before use; tests use
+  recorded/mock responses and cover valid, invalid, retry, and cache paths.
+
+The provider boundary is intentionally small:
+
+```python
+from typing import Protocol
+
+
+class LLMClient(Protocol):
+    async def complete_json(self, *, model: str, prompt: str) -> str: ...
+```
+
+`OpenAIResponsesClient` implements this protocol. It returns the raw response
+text for validation and does not construct `Label` objects itself.
 
 #### LLM JSON output contract
 
@@ -161,10 +183,14 @@ The labeler returns one JSON object with exactly these keys:
 - No extra keys or prose outside the JSON object are accepted. The object must
   validate as `Label` before it is returned or cached as a validated result.
 
-The cache key is `(model, prompt_version, record_id)`. This makes a rerun with
-the same model and prompt version reuse the record's response; a model or prompt
-version change creates a distinct entry. Cache persistence technology and
-retention policy are not specified yet.
+The cache is a SQLite file at `data/processed/llm_cache.sqlite3`. Its table uses
+`(model, prompt_version, record_id)` as a composite primary key and stores the
+provider's raw JSON response and a creation timestamp. Persist the response to
+that key before validation; when a response fails validation and is retried,
+replace the raw response at the same key with the newest attempt. A rerun with
+the same tuple reuses the latest response; a model or prompt version change
+creates a distinct row. The key must be checked before making a provider
+request, and the raw response must be parsed and validated on cache reads.
 
 ### `analyze/baseline.py`
 
@@ -204,33 +230,40 @@ retention policy are not specified yet.
   absent classes do not cause opaque failures; gold data is not changed by
   evaluation; fixture-based tests cover standard and degenerate cases.
 
-### `report.py`
+### `report.py` and `notebooks/necec_report.ipynb`
 
 - **Purpose:** Present reproducible time-series, source-comparison, and aspect
-  summaries for NECEC public-text stance.
+  summaries for NECEC public-text stance in a Jupyter notebook.
 - **Inputs:** Processed records, validated labels, and evaluation results.
-- **Outputs:** A report with trends over time, source comparisons, aspect
-  breakdowns, and relevant limitations.
+- **Outputs:** The source notebook at `notebooks/necec_report.ipynb`, static
+  HTML at `data/processed/report.html`, and chart PNGs under
+  `data/processed/charts/`.
 - **Key edge cases:** Empty periods/sources; missing dates; changing source
   volume; labels marked irrelevant; small sample sizes.
-- **Acceptance criteria:** Stance is distinguished from general sentiment;
-  counts and denominators are clear; report generation is deterministic from
-  fixed inputs; empty groups are handled without fabricated values.
+- **Acceptance criteria:** The notebook exports to static HTML and saves each
+  chart as PNG; stance is distinguished from general sentiment; counts and
+  denominators are clear; report generation is deterministic from fixed
+  inputs; empty groups are handled without fabricated values.
 
 ## Assumptions made for this scaffold
 
-- The requested `.github/copilot-instructions.md` was absent from the checkout;
-  the root `copilot-instructions.md` was treated as the available project
-  instructions.
-- Python 3.9 is the minimum supported version at the user's direction, overriding
-  the initial Python 3.12 project guidance. Pandas and pytest are constrained
-  to releases compatible with Python 3.9. Runtime libraries are install
-  dependencies; pytest and Ruff are in the `dev` extra.
+- Python 3.12 is the minimum supported version, as requested. CI uses Ubuntu
+  24.04 with Python 3.12.
+- The provider slot is resolved to the OpenAI Responses API, accessed through
+  the existing `httpx` dependency; no provider client or cache implementation
+  is part of this scaffold.
+- The optional docket collector remains a stub and is not part of the initial
+  pipeline scope.
+- `datasketch` is the specified future near-deduplication dependency; it is not
+  added until that module is implemented.
+- The report notebook, HTML export, and PNG charts are specified deliverables;
+  they are not generated by this scaffold.
 - Nullable record metadata defaults to `None`. Both record timestamps must be
   timezone-aware and are normalized to UTC.
 - `data/` is the default data root and `NECEC_DATA_DIR` can override it.
 - The `.env.example` contains variable names with empty values only; actual
   secrets are supplied locally through environment configuration.
-- The instructions do not define a docket source, LLM provider, cache backend,
-  near-duplicate algorithm, or report file format. These remain implementation
-  decisions; no collectors or analysis behavior is implemented in this PR.
+- A specific public docket source and word-shingle size remain unspecified.
+  Docket collection is optional; the provider, cache backend, dedupe algorithm,
+  threshold, and report format are specified above. No collectors or analysis
+  behavior is implemented in this scaffold.

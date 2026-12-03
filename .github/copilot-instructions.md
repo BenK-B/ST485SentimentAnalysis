@@ -12,7 +12,7 @@ Search terms for collectors: "New England Clean Energy Connect", "NECEC", "CMP c
 ```
 src/necec/
   schema.py        # pydantic models (see below)
-  collectors/      # one module per source: gdelt_news.py, article_fetch.py, reddit.py, dockets.py
+  collectors/      # one module per source: gdelt_news.py, article_fetch.py, reddit.py; dockets.py is optional stretch
   normalize.py     # raw -> unified schema
   dedupe.py        # near-duplicate removal
   relevance.py     # is this actually about NECEC?

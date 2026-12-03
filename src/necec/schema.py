@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -27,13 +27,13 @@ class UnifiedRecord(BaseModel):
 
     id: str
     source: Source
-    outlet: Optional[str] = None
-    url: Optional[str] = None
+    outlet: str | None = None
+    url: str | None = None
     published_at: datetime
-    title: Optional[str] = None
+    title: str | None = None
     text: str
-    author_hash: Optional[str] = None
-    parent_id: Optional[str] = None
+    author_hash: str | None = None
+    parent_id: str | None = None
     fetched_at: datetime
 
     @field_validator("published_at", "fetched_at")
