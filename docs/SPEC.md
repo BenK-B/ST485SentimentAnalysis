@@ -88,15 +88,19 @@ collectors and analysis modules remain placeholders.
 
 - **Purpose:** Convert source-specific raw objects into the unified record
   schema.
-- **Inputs:** Raw source records from collectors, including source IDs and
-  original metadata.
+- **Inputs:** A raw mapping, its `source` value, and a timezone-aware
+  `fetched_at`; raw mappings provide `published_at`, `text`, and either `url`
+  or `source_id`.
 - **Outputs:** `UnifiedRecord` instances with stable IDs, UTC timestamps, and
   normalized nullable metadata.
-- **Key edge cases:** Missing/invalid dates; naive timestamps; unsupported
-  source names; absent URLs; empty article text; absent author or parent IDs.
+- **Key edge cases:** Missing/invalid dates or identity; naive timestamps;
+  unsupported source names; missing optional metadata; empty article text;
+  raw author names that must not be copied.
 - **Acceptance criteria:** Output validates against `UnifiedRecord`; IDs use
-  SHA-1 over `(source, url or source_id)`; timestamps are UTC; raw usernames
-  never enter processed records; tests cover valid and malformed fixtures.
+  SHA-1 over `source + ":" + (url or source_id)`; timestamps are UTC; absent
+  optional values become `None`; missing text or invalid field types fail
+  explicitly; only `author_hash`, never raw usernames, enters processed
+  records; tests cover URL/source-ID identity and malformed inputs.
 
 ### `dedupe.py`
 
