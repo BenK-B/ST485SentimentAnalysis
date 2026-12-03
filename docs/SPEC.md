@@ -247,8 +247,8 @@ request, and the raw response must be parsed and validated on cache reads.
 
 ## Assumptions made for this scaffold
 
-- Python 3.12 is the minimum supported version, as requested. CI uses Ubuntu
-  24.04 with Python 3.12.
+- Python 3.9 is the minimum supported version. CI uses Ubuntu 22.04 with
+  Python 3.9.
 - The provider slot is resolved to the OpenAI Responses API, accessed through
   the existing `httpx` dependency; no provider client or cache implementation
   is part of this scaffold.
