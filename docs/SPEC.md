@@ -112,9 +112,11 @@ collectors and analysis modules remain placeholders.
 - **Acceptance criteria:** Exact hashing runs before MinHash/LSH; similarity
   threshold is configurable and defaults to `0.85`; exact hashes use
   case-folded, whitespace-normalized text; texts shorter than six words use
-  exact deduplication only; the first-seen record is retained and each
-  duplicate cluster is logged without its text; retained IDs and provenance
-  are stable; tests use fixtures for exact, near, and non-duplicate records.
+  exact deduplication only; LSH retrieves a wider candidate set, then filters
+  using the configured MinHash similarity threshold; the first-seen record is
+  retained and each duplicate cluster is logged without its text; retained IDs
+  and provenance are stable; tests use fixtures for exact, near, and
+  non-duplicate records.
 
 ### `relevance.py`
 

@@ -54,7 +54,8 @@ def deduplicate_records(
         if first_index != index:
             union(index, first_index)
 
-    lsh = MinHashLSH(threshold=similarity_threshold, num_perm=_MINHASH_PERMUTATIONS)
+    candidate_threshold = max(0.01, similarity_threshold - 0.15)
+    lsh = MinHashLSH(threshold=candidate_threshold, num_perm=_MINHASH_PERMUTATIONS)
     signatures: dict[str, MinHash] = {}
     for index, normalized_text in enumerate(normalized_texts):
         shingles = _word_shingles(normalized_text)
