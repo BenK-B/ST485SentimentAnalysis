@@ -4,6 +4,8 @@ Project: NECEC (Maine / Hydro-Québec transmission line) stance and sentiment an
 
 **Read `.github/copilot-instructions.md` first.** It defines the goal, repo layout, record schema, label schema, collection rules, and testing rules. Those apply to every task.
 
+Python compatibility floor: Python 3.9. Use `Optional` and `Union` from `typing` rather than `|` type annotations, including Pydantic model fields.
+
 ## Quick commands
 - Install: `pip install -e ".[dev]"`
 - Lint: `ruff check .`

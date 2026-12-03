@@ -6,7 +6,7 @@ Collect public text about the New England Clean Energy Connect (NECEC) transmiss
 Search terms for collectors: "New England Clean Energy Connect", "NECEC", "CMP corridor", "Central Maine Power corridor", "Hydro-Québec Maine", "Question 1 corridor", "western Maine transmission line". Time window: 2017-01-01 to present.
 
 ## Stack and layout
-- Python 3.12, `uv` or `pip` with `pyproject.toml`. Type hints on all functions. `pydantic` v2 for schemas.
+- Python 3.9, `uv` or `pip` with `pyproject.toml`. Type hints on all functions. Use `Optional` and `Union` from `typing` instead of `|` annotations for Python 3.9 compatibility. `pydantic` v2 for schemas.
 - Lint/format with `ruff`. Tests with `pytest`. Run `ruff check . && pytest` before finishing any task.
 
 ```
@@ -30,13 +30,13 @@ docs/SPEC.md
 ```
 id: str                 # sha1 of (source, url or source_id)
 source: str             # news | reddit | docket | youtube | bluesky | letter
-outlet: str | None      # e.g. "Bangor Daily News", "r/Maine"
-url: str | None
+outlet: Optional[str]   # e.g. "Bangor Daily News", "r/Maine"
+url: Optional[str]
 published_at: datetime  # UTC
-title: str | None
+title: Optional[str]
 text: str
-author_hash: str | None # salted hash only; NEVER store raw usernames in processed data
-parent_id: str | None   # for comments/replies
+author_hash: Optional[str] # salted hash only; NEVER store raw usernames in processed data
+parent_id: Optional[str]   # for comments/replies
 fetched_at: datetime
 ```
 
