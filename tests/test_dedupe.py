@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timezone
 
 import pytest
@@ -20,6 +21,7 @@ def make_record(record_id: str, text: str) -> UnifiedRecord:
 def test_deduplicate_records_keeps_first_exact_and_near_duplicate(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
+    caplog.set_level(logging.INFO)
     base_words = [f"word{index}" for index in range(40)]
     near_words = base_words.copy()
     near_words[20] = "replacement"
