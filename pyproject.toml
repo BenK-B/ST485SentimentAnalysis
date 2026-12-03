@@ -13,6 +13,7 @@ dependencies = [
     "praw",
     "pandas",
     "pydantic>=2,<3",
+    "datasketch>=1.6,<2",
     "trafilatura",
     "vaderSentiment",
 ]
