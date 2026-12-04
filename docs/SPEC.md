@@ -1,8 +1,9 @@
 # NECEC Pipeline Specification
 
-This document defines the planned behavior of each pipeline module. The current
-scaffold implements the shared record and label schemas, paths, and logging only;
-collectors and analysis modules remain placeholders.
+This document defines the behavior of each pipeline module. The current
+implementation includes shared schemas, configuration and logging, record
+normalization, deduplication, GDELT news discovery, and robots-aware article
+fetching. Reddit collection and the analysis/report modules remain planned.
 
 ## Shared conventions
 
@@ -17,6 +18,12 @@ collectors and analysis modules remain placeholders.
 - Fetchers honor robots.txt, identify themselves with an honest User-Agent, use
   rate limits, and back off on HTTP 429 and 5xx responses. They do not bypass
   paywalls, logins, or anti-bot controls.
+- The GDELT DOC API currently limits searches to the most recent three months
+  and returns at most 250 articles per query. GDELT `seendate` is stored as a
+  date proxy unless article metadata provides a publication date; it is not
+  represented as a confirmed publisher timestamp.
+- Article dates extracted without a time component are represented at midnight
+  UTC; the original date source is retained in the raw record.
 
 ## Module specifications
 
@@ -24,33 +31,44 @@ collectors and analysis modules remain placeholders.
 
 - **Purpose:** Discover candidate news articles using GDELT and the project
   search terms.
-- **Inputs:** Search terms; a date range beginning no earlier than 2017-01-01;
-  checkpoint state; collector configuration.
-- **Outputs:** Append-only raw discovery records containing available URL,
-  title, publication date, and source metadata, plus updated checkpoint state.
+- **Inputs:** Search terms; timezone-aware start and end datetimes within the
+  GDELT DOC API's rolling three-month window; checkpoint state; collector
+  configuration.
+- **Outputs:** Append-only `data/raw/news/gdelt_discovery.jsonl` records
+  containing URL, title, GDELT date proxy, source metadata, and the query term;
+  updated `data/raw/news/gdelt_checkpoint.json` state.
 - **Key edge cases:** Empty query results; duplicate URLs across query terms;
-  missing title/date; pagination or API errors; rate limits and transient 5xx
-  responses; interruption and restart.
-- **Acceptance criteria:** Queries are constrained to the requested date range;
-  a restart skips completed IDs and continues from its checkpoint; repeated
-  URLs are not emitted twice in a run; errors and backoff are logged; tests use
-  recorded API fixtures.
+  missing title/date; the 250-result API cap; dates outside GDELT's supported
+  range; malformed responses; rate limits and transient 5xx responses;
+  interruption and restart.
+- **Acceptance criteria:** `collect_gdelt_news` uses the official GDELT DOC
+  API, validates its time range and records, and deduplicates URLs across
+  searches and restarts. Completed search terms are checkpointed after
+  append-only writes; retries are bounded and paced; the command
+  `python -m necec.collectors.gdelt_news` runs the collector. Tests use recorded
+  API fixtures and never access the network.
 
 ### `collectors/article_fetch.py`
 
 - **Purpose:** Retrieve readable article text from discovered public URLs where
   fetching is permitted.
-- **Inputs:** News discovery records with URL, title, and date; a compliant
-  User-Agent and fetch configuration.
-- **Outputs:** Raw fetched article metadata and text, or the original URL/title/
-  date with `text=""` when the article cannot be fetched.
+- **Inputs:** News discovery records with an absolute HTTP(S) URL, title, and
+  available date; a compliant User-Agent and fetch configuration.
+- **Outputs:** Append-only `data/raw/news/articles.jsonl` records with extracted
+  text and article metadata, or the original URL/title/date with `text=""` and
+  an explicit fetch status; updated
+  `data/raw/news/article_fetch_checkpoint.json` state.
 - **Key edge cases:** robots.txt disallow; paywall/login/anti-bot barriers;
-  non-HTML or malformed pages; extraction yields no text; timeout, 429, and
-  5xx; redirect and encoding issues.
-- **Acceptance criteria:** Disallowed or access-controlled content is not
-  bypassed; failure retains discovery metadata and empty text; requests are
-  rate-limited with transient-error backoff; fixture-based tests cover an
-  extractable page and a fetch/extraction failure.
+  unavailable robots.txt; non-HTML or malformed pages; extraction yields no
+  text; timeout, 429, and 5xx; redirects and encoding issues.
+- **Acceptance criteria:** `fetch_article` checks robots.txt before a page
+  request and fails closed if robots.txt cannot be retrieved; it does not
+  follow redirects or bypass access controls. Fetch failures preserve metadata,
+  empty text, and a status; transient failures are retryable on later runs.
+  `collect_articles` appends records, checkpoints progress, and skips terminally
+  processed URLs. The command `python -m necec.collectors.article_fetch` runs
+  the fetcher. Fixture-based tests cover extraction, disallowed robots rules,
+  retryable failures, and resume behavior without network access.
 
 ### `collectors/reddit.py`
 
@@ -253,7 +271,7 @@ request, and the raw response must be parsed and validated on cache reads.
   denominators are clear; report generation is deterministic from fixed
   inputs; empty groups are handled without fabricated values.
 
-## Assumptions made for this scaffold
+## Assumptions and known limitations
 
 - Python 3.9 is the minimum supported version. CI uses Ubuntu 22.04 with
   Python 3.9.
@@ -264,7 +282,7 @@ request, and the raw response must be parsed and validated on cache reads.
   pipeline scope.
 - `datasketch` provides the MinHash/LSH implementation for near deduplication.
 - The report notebook, HTML export, and PNG charts are specified deliverables;
-  they are not generated by this scaffold.
+  they are not generated yet.
 - Nullable record metadata defaults to `None`. Both record timestamps must be
   timezone-aware and are normalized to UTC.
 - `data/` is the default data root and `NECEC_DATA_DIR` can override it.
@@ -272,5 +290,9 @@ request, and the raw response must be parsed and validated on cache reads.
   secrets are supplied locally through environment configuration.
 - A specific public docket source remains unspecified.
   Docket collection is optional; the provider, cache backend, dedupe algorithm,
-  word-shingle size, threshold, and report format are specified above. Other
-  collectors and analysis behavior remain unimplemented.
+  word-shingle size, threshold, and report format are specified above. The
+  GDELT DOC API is suitable for ongoing collection but cannot supply the full
+  2017-to-present history in one query because its current DOC search window is
+  limited to three months. Historical backfill needs a separate public GDELT
+  dataset or archive workflow. Reddit and analysis modules remain
+  unimplemented.

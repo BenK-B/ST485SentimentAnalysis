@@ -1,0 +1,20 @@
+{
+  "articles": [
+    {
+      "url": "https://news.example/first",
+      "title": "NECEC corridor debate continues",
+      "seendate": "20261202T120000Z",
+      "domain": "news.example",
+      "language": "English",
+      "sourcecountry": "US"
+    },
+    {
+      "url": "https://news.example/second",
+      "title": "Maine transmission project update",
+      "seendate": "20261202T130000Z",
+      "domain": "news.example",
+      "language": "English",
+      "sourcecountry": "US"
+    }
+  ]
+}
