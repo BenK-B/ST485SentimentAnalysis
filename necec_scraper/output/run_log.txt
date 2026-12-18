@@ -1,0 +1,160 @@
+10:13:49  NECEC scraper: 2017-01-01 to 2026-12-14  (quick test)
+10:13:49  Google News: 2 queries x 5 quarterly windows = 10 searches
+10:14:04  Google News: 83 unique results
+10:15:28  NECEC scraper: 2017-01-01 to 2026-12-14  (quick test)
+10:15:28  Google News: 2 queries x 5 quarterly windows = 10 searches
+10:15:39  Google News: 83 unique results
+10:15:39  Resolving 83 Google News links to publisher URLs...
+10:15:59    resolved 50/83
+10:17:41  GDELT: 0 unique results
+10:17:41  URL list: 83 candidates saved -> found_urls.csv
+10:17:41  Articles: 0 already saved, 30 new to download
+10:17:46    25/30 articles processed
+10:18:00  Reddit: no API keys found (see README) - using public search instead
+10:18:02    r/all done (0 rows so far)
+10:18:04    r/Maine done (0 rows so far)
+10:18:04  Reddit: 0 posts/comments saved -> reddit_posts.csv
+10:18:04    (Reddit returned nothing - it often blocks keyless access. Add API keys; see README.)
+10:18:04  ============================================================
+10:18:04  DONE. 30 articles total, 29 relevant, 18 with full text
+10:18:04  Relevant articles by year: 2025: 1, 2026: 28
+10:18:04  Files are in: /Users/benkaiser-bulmash/Desktop/ST485SentimentAnalysis/necec_scraper/output
+10:18:04  ============================================================
+10:32:45  NECEC scraper: 2017-01-01 to 2026-12-14
+10:32:45  Google News: 32 queries x 40 quarterly windows = 1280 searches
+10:33:17    25/1280 searches done, 53 unique results so far
+10:33:50    50/1280 searches done, 132 unique results so far
+10:34:23    75/1280 searches done, 220 unique results so far
+10:34:55    100/1280 searches done, 300 unique results so far
+10:35:28    125/1280 searches done, 319 unique results so far
+10:36:01    150/1280 searches done, 341 unique results so far
+10:37:05    175/1280 searches done, 369 unique results so far
+10:38:09    200/1280 searches done, 400 unique results so far
+10:39:44    225/1280 searches done, 415 unique results so far
+10:40:17    250/1280 searches done, 432 unique results so far
+10:40:50    275/1280 searches done, 433 unique results so far
+10:41:59    300/1280 searches done, 435 unique results so far
+10:42:33    325/1280 searches done, 436 unique results so far
+10:43:05    350/1280 searches done, 439 unique results so far
+10:43:38    375/1280 searches done, 452 unique results so far
+10:44:11    400/1280 searches done, 452 unique results so far
+10:45:13    425/1280 searches done, 453 unique results so far
+10:45:46    450/1280 searches done, 453 unique results so far
+10:46:19    475/1280 searches done, 461 unique results so far
+11:03:05    500/1280 searches done, 461 unique results so far
+11:23:44    525/1280 searches done, 461 unique results so far
+11:57:55    550/1280 searches done, 461 unique results so far
+12:15:22    575/1280 searches done, 461 unique results so far
+12:31:09    600/1280 searches done, 461 unique results so far
+12:50:46    625/1280 searches done, 461 unique results so far
+12:54:37    650/1280 searches done, 461 unique results so far
+12:55:10    675/1280 searches done, 464 unique results so far
+12:55:43    700/1280 searches done, 468 unique results so far
+12:56:16    725/1280 searches done, 468 unique results so far
+12:57:19    750/1280 searches done, 468 unique results so far
+12:57:52    775/1280 searches done, 468 unique results so far
+12:58:28    800/1280 searches done, 468 unique results so far
+13:09:11    825/1280 searches done, 468 unique results so far
+13:26:19    850/1280 searches done, 468 unique results so far
+13:45:07    875/1280 searches done, 468 unique results so far
+14:03:37    900/1280 searches done, 468 unique results so far
+14:23:47    925/1280 searches done, 468 unique results so far
+14:41:48    950/1280 searches done, 468 unique results so far
+14:58:58    975/1280 searches done, 468 unique results so far
+15:06:50    1000/1280 searches done, 469 unique results so far
+15:07:22    1025/1280 searches done, 469 unique results so far
+15:07:54    1050/1280 searches done, 469 unique results so far
+15:08:27    1075/1280 searches done, 469 unique results so far
+15:08:59    1100/1280 searches done, 470 unique results so far
+15:10:02    1125/1280 searches done, 470 unique results so far
+15:22:16    1150/1280 searches done, 470 unique results so far
+15:38:19    1175/1280 searches done, 470 unique results so far
+15:55:19    1200/1280 searches done, 470 unique results so far
+16:12:24    1225/1280 searches done, 470 unique results so far
+16:28:30    1250/1280 searches done, 470 unique results so far
+16:45:17    1275/1280 searches done, 470 unique results so far
+16:48:31  Google News: 470 unique results
+16:48:31  Resolving 394 Google News links to publisher URLs...
+16:48:50    resolved 50/394
+16:49:08    resolved 100/394
+16:49:28    resolved 150/394
+16:52:33    resolved 200/394
+17:01:10    resolved 250/394
+17:10:03    resolved 300/394
+17:18:13    resolved 350/394
+20:31:59  GDELT: 1077 unique results
+20:31:59  URL list: 1554 candidates saved -> found_urls.csv
+20:31:59  Articles: 30 already saved, 1360 new to download
+20:32:01    25/1360 articles processed
+20:32:04    50/1360 articles processed
+20:32:07    75/1360 articles processed
+20:32:10    100/1360 articles processed
+20:32:13    125/1360 articles processed
+20:32:16    150/1360 articles processed
+20:32:18    175/1360 articles processed
+20:32:21    200/1360 articles processed
+20:32:24    225/1360 articles processed
+20:32:28    250/1360 articles processed
+20:32:29    275/1360 articles processed
+20:32:31    300/1360 articles processed
+20:32:33    325/1360 articles processed
+20:32:35    350/1360 articles processed
+20:32:39    375/1360 articles processed
+20:33:56    400/1360 articles processed
+20:37:33    425/1360 articles processed
+20:37:45    450/1360 articles processed
+20:37:57    475/1360 articles processed
+20:38:27    500/1360 articles processed
+20:38:30    525/1360 articles processed
+20:38:32    550/1360 articles processed
+20:38:35    575/1360 articles processed
+20:38:38    600/1360 articles processed
+20:38:40    625/1360 articles processed
+20:38:42    650/1360 articles processed
+20:39:09    675/1360 articles processed
+20:39:12    700/1360 articles processed
+20:39:14    725/1360 articles processed
+20:39:17    750/1360 articles processed
+20:39:20    775/1360 articles processed
+20:39:24    800/1360 articles processed
+20:39:28    825/1360 articles processed
+20:39:32    850/1360 articles processed
+20:39:34    875/1360 articles processed
+20:39:35  lxml parsing failed: Document is empty
+20:39:35  lxml parser bytestring Document is empty
+20:39:35  empty HTML tree: None
+20:39:36    900/1360 articles processed
+20:39:40    925/1360 articles processed
+20:39:45    950/1360 articles processed
+20:39:48    975/1360 articles processed
+20:39:51    1000/1360 articles processed
+20:39:55    1025/1360 articles processed
+20:39:57    1050/1360 articles processed
+20:40:00    1075/1360 articles processed
+20:40:03    1100/1360 articles processed
+20:40:05    1125/1360 articles processed
+20:40:09    1150/1360 articles processed
+20:40:11    1175/1360 articles processed
+20:40:13    1200/1360 articles processed
+20:40:15    1225/1360 articles processed
+20:40:17    1250/1360 articles processed
+20:40:20    1275/1360 articles processed
+20:40:23    1300/1360 articles processed
+20:40:25    1325/1360 articles processed
+20:40:28    1350/1360 articles processed
+20:40:30  Reddit: no API keys found (see README) - using public search instead
+20:40:39    r/all done (0 rows so far)
+20:40:47    r/Maine done (0 rows so far)
+20:40:56    r/Portland done (0 rows so far)
+20:41:05    r/energy done (0 rows so far)
+20:41:14    r/RenewableEnergy done (0 rows so far)
+20:49:22    r/newengland done (0 rows so far)
+20:50:31    r/Quebec done (0 rows so far)
+20:50:40    r/massachusetts done (0 rows so far)
+20:50:40  Reddit: 0 posts/comments saved -> reddit_posts.csv
+20:50:40    (Reddit returned nothing - it often blocks keyless access. Add API keys; see README.)
+20:50:40  ============================================================
+20:50:40  DONE. 1390 articles total, 1337 relevant, 641 with full text
+20:50:40  Relevant articles by year: 2017: 3, 2018: 267, 2019: 264, 2020: 172, 2021: 323, 2022: 92, 2023: 22, 2024: 17, 2025: 74, 2026: 103
+20:50:40  Files are in: /Users/benkaiser-bulmash/Desktop/ST485SentimentAnalysis/necec_scraper/output
+20:50:40  ============================================================

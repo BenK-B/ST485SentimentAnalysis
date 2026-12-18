@@ -1,0 +1,7 @@
+requests
+trafilatura
+newspaper4k
+lxml_html_clean
+googlenewsdecoder
+gdeltdoc
+praw
