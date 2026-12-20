@@ -19,6 +19,7 @@ import html as htmllib
 import json
 import re
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -226,17 +227,34 @@ def extra_sections():
             'The map background needs internet.</p>' + frame + '</div>')
 
 
-def main():
+def make_public(data):
+    """Public-site privacy: no Reddit text. Reddit rows keep date, tone, stance and a link only."""
+    for r in data["docs"]:
+        if r["src"].startswith("r/"):
+            r["t"] = "Reddit post"
+    data["quotes"] = {k: [q for q in v if not q["src"].startswith("r/")] for k, v in data["quotes"].items()}
+
+
+def main(offline=None, public=None, out=None, noindex=None):
+    offline = ("--offline" in sys.argv) if offline is None else offline
+    public = ("--public" in sys.argv) if public is None else public
+    noindex = ("--noindex" in sys.argv) if noindex is None else noindex
+    out = out or OUT / "dashboard.html"
     data = build_data()
-    print(f"{len(data['docs'])} documents in dashboard")
-    if "--offline" in sys.argv:
+    if public:
+        make_public(data)
+    print(f"{len(data['docs'])} documents in dashboard" + (" (public mode: Reddit text removed)" if public else ""))
+    if offline:
         from plotly.offline import get_plotlyjs
         plotly_tag = "<script>" + get_plotlyjs() + "</script>"
     else:
         plotly_tag = '<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>'
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = PAGE.replace("__PLOTLY__", plotly_tag).replace("__EXTRA__", extra_sections()).replace("__DATA__", payload)
-    out = OUT / "dashboard.html"
+    if noindex:   # ask search engines not to list the page
+        html = html.replace("<title>", '<meta name="robots" content="noindex"><title>', 1)
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     print("Saved", out, f"({len(html)/1e6:.1f} MB)")
 
