@@ -87,7 +87,7 @@ Run these from this folder, in order. Each reads the previous script's output.
 | `charts.py` | Four sentiment charts plus the most negative and most positive sentences | `charts/1_…` to `4_…png`, `charts/example_quotes.txt` |
 | `wordclouds.py` | Overall word cloud, plus clouds of words *distinctive* to anti vs pro documents and to before vs after the Nov 2021 referendum | `charts/wordcloud_*.png` |
 | `make_map.py` | Map of where outlets are based (circle size = articles, color = sentiment) with a schematic route of the line | `necec_map.html` |
-| `dashboard.py` | Everything in one interactive page: sentiment over time with key events, stance by year, topic breakdown, searchable document table, quotes. Run with `--offline` for a single file that works anywhere | `dashboard.html` |
+| `dashboard.py` | Everything in one interactive page: sentiment over time with key events, stance by year, topic breakdown, the word clouds, the map, a searchable document table, quotes. **Run it last**, since it embeds the outputs of `wordclouds.py` and `make_map.py`. Run with `--offline` for a single file that works anywhere | `dashboard.html` |
 
 ### Check the stance results (important for your write-up)
 Stance is keyword-based, so measure how accurate it is:

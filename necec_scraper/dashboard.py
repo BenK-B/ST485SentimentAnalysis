@@ -7,13 +7,15 @@ Run (after sentiment.py and, ideally, stance.py):
     python3 dashboard.py --offline   # fully self-contained (~4 MB, needs: pip3 install plotly); works anywhere
 Output: output/dashboard.html  -> double-click to open in your browser.
 
-Contains: headline numbers, sentiment over time with key events marked, stance by year, topic breakdown
+Contains: headline numbers, word clouds, the map (run wordclouds.py and make_map.py first), sentiment over time with key events marked, stance by year, topic breakdown
 (which issues come up, how positive/negative, who is for/against), a searchable list of every document
 with links, and the most negative / most positive sentences.
 Use the dropdown at the top to switch between all documents, news only, or opinion/Reddit only.
 
 Edit EVENTS to mark more dates, and TOPICS to change the issue categories.
 """
+import base64
+import html as htmllib
 import json
 import re
 import sys
@@ -125,6 +127,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:10px}
 <div class="two">
 <div class="card"><h2>What gets discussed</h2><p>Documents mentioning each issue. Color = average sentiment (red negative, green positive).</p><div id="c_topics" style="height:380px"></div></div>
 <div class="card"><h2>Who says what, by issue</h2><p>Among documents with a clear side: share anti / pro / mixed. Same topic order as the chart on the left.</p><div id="c_topicstance" style="height:380px"></div></div></div>
+__EXTRA__
 <div class="card"><h2>Explore the documents</h2>
 <div class="bar" style="margin-top:6px"><input id="f_q" placeholder="Search title or outlet…" style="min-width:230px">
 <select id="f_st"><option value="all">Any stance</option><option>anti</option><option>pro</option><option>mixed</option><option>unclear</option></select>
@@ -195,6 +198,34 @@ renderQuotes('q_neg',DATA.quotes.neg);renderQuotes('q_pos',DATA.quotes.pos);rend
 """
 
 
+def extra_sections():
+    """Embed the word clouds (images) and the map (its own page) so the dashboard is complete."""
+    caps = [("wordcloud_overall.png", "Most common words"),
+            ("wordcloud_anti_vs_pro.png", "Words distinctive to anti vs pro documents"),
+            ("wordcloud_before_after_referendum.png", "Words distinctive before vs after the Nov 2021 referendum")]
+    tags = []
+    for fn, cap in caps:
+        f = OUT / "charts" / fn
+        if f.exists():
+            b64 = base64.b64encode(f.read_bytes()).decode()
+            tags.append(f'<h3 style="margin:14px 0 6px;font-size:15px">{cap}</h3><img alt="{cap}" '
+                        f'style="width:100%;border:1px solid var(--line);border-radius:8px" src="data:image/png;base64,{b64}">')
+        else:
+            print("Missing", fn, "- run wordclouds.py, then rerun dashboard.py")
+    clouds = "".join(tags) or "<p>Word clouds not found. Run wordclouds.py, then rerun dashboard.py.</p>"
+    m = OUT / "necec_map.html"
+    if m.exists():
+        frame = ('<iframe style="width:100%;height:580px;border:1px solid var(--line);border-radius:8px" srcdoc="'
+                 + htmllib.escape(m.read_text(encoding="utf-8"), quote=True) + '"></iframe>')
+    else:
+        frame = "<p>Map not found. Run make_map.py, then rerun dashboard.py.</p>"
+        print("Missing necec_map.html - run make_map.py, then rerun dashboard.py")
+    return ('<div class="card"><h2>Word clouds</h2><p>Words that stand out for each group, not just the most common ones.</p>'
+            + clouds + '</div>\n<div class="card"><h2>Where the coverage comes from</h2>'
+            '<p>Circle size = articles from outlets based there; color = average sentiment. Red dashed line = schematic route. '
+            'The map background needs internet.</p>' + frame + '</div>')
+
+
 def main():
     data = build_data()
     print(f"{len(data['docs'])} documents in dashboard")
@@ -204,7 +235,7 @@ def main():
     else:
         plotly_tag = '<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>'
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    html = PAGE.replace("__PLOTLY__", plotly_tag).replace("__DATA__", payload)
+    html = PAGE.replace("__PLOTLY__", plotly_tag).replace("__EXTRA__", extra_sections()).replace("__DATA__", payload)
     out = OUT / "dashboard.html"
     out.write_text(html, encoding="utf-8")
     print("Saved", out, f"({len(html)/1e6:.1f} MB)")
