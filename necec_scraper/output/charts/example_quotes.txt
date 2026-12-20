@@ -1,0 +1,92 @@
+=== MOST NEGATIVE ===
+[-0.94] (wabi.tv, 2018-10-18) But this small change in the project fails to address the project’s many other flaws, including its failure to actually reduce climate-disrupting pollution, its harm to renewable energy development in Maine, the damage a new permanent transmission line would cause to fish and wildlife habitat across 53 miles of Maine’s North Woods, and the lack of benefits to Maine people.
+  https://www.wabi.tv/content/news/CMP-amends-plan-for-145-mile-transmission-line-497956641.html
+
+[-0.93] (utilitydive.com, 2021-11-30) The fact is, the CMP corridor was a fatally flawed project from the beginning, pursued by a deeply distrusted utility, promoted using troubling tactics that should embarrass the company and its shareholders, and should not be repeated.
+  https://www.utilitydive.com/news/irreconcilable-conflict-lessons-from-the-central-maine-power-transmission/610702/
+
+[-0.93] (Bowdoin College, 2020-12-07) The following are letters from the chiefs of Pessamit and Wemotaci, two Indigenous communities located in Quebec, to the Canadian Prime Minister and the Premier of Quebec outlining what they see as a century of racist, environmentally destructive, illegal hydroelectric policy on the parts of Quebec and Hydro-Québec and demanding restitution.
+  https://www.bowdoin.edu/arctic-museum/news/2020/indigenous-communities-speak-out-on-new-england-clean-energy-connect-cmp-corridor-and-related-hydroelectric-projects.html
+
+[-0.93] (centralmaine.com, 2021-12-09) The Central Maine Power corridor has been rejected by Maine voters, its permit is suspended and it faces potentially fatal legal challenges, so now is a critical time to learn the right lessons from what went wrong with the CMP corridor.
+  https://www.centralmaine.com/2021/12/09/maine-voices-learning-the-right-lessons-from-cmps-corridor-debacle/
+
+[-0.92] (The Maine Monitor, 2023-11-25) But Massachusetts chose Northern Pass, which was ultimately killed by New Hampshire in 2017, and then NECEC in Maine, which was then delayed by court battles.
+  https://themainemonitor.org/three-underground-transmission-projects/
+
+[-0.91] (Bangor Daily News, 2020-02-24) The project would bring Hydro-Quebec power to the regional grid through a 145-mile transmission line, but it is under threat from opponents who recently delivered more than 75,000 signatures to the state in a bid to put a question killing the project on the November ballot.
+  https://www.bangordailynews.com/2020/02/24/news/paul-lepage-says-he-was-paid-7500-last-year-to-advocate-for-cmp-corridor/
+
+[-0.89] (WBUR, 2022-08-30) But opponents contend the project will permanently damage the ecology along the corridor route through western Maine and would also harm outdoor recreation without making a substantial dent in emissions of greenhouse gases.
+  https://www.wbur.org/news/2022/08/30/maine-high-court-cmp-power-corridor-unconstitutional
+
+[-0.89] (centralmaine.com, 2018-11-18) NECEC is very much alive, but it’s facing the kind of attacks that ultimately killed Northern Pass.
+  https://www.centralmaine.com/2018/11/18/cmp-warned-of-working-off-the-same-playbook-that-stymied-new-hampshire-energy-project/
+
+[-0.87] (Brookings, 2022-09-28) However, critics have argued that no new “national interest” transmission corridors are in effect yet and, with the exemption of state lands from FERC’s eminent domain powers, states may still functionally block transmission projects they do not like.
+  https://www.brookings.edu/articles/how-does-permitting-for-clean-energy-infrastructure-work/
+
+[-0.87] (Bowdoin College, 2020-12-07) The following is a press release of the Innu of Pessamit, the Atikamekw of Wemotaci, and the Anishnabek of Pikogan declaring their intention to do everything possible to derail the NECEC until they are compensated for what they see as Quebec’s and Hydro-Québec’s illegal and environmentally and culturally destructive hydroelectric practices.
+  https://www.bowdoin.edu/arctic-museum/news/2020/indigenous-communities-speak-out-on-new-england-clean-energy-connect-cmp-corridor-and-related-hydroelectric-projects.html
+
+[-0.87] (bearingarms.com, 2021-10-21) A group aligned with Central Maine Power Co. fighting a referendum aiming to kill the $1 billion hydropower corridor argued it could empower “gun grabbers” in an appeal to conservatives.
+  https://bearingarms.com/tomknighton/2021/10/20/gun-owners-pitfalls-n51211
+
+[-0.86] (penbaypilot.com, 2021-10-07) The Say NO to NECEC group opposing the project counters by saying the project will cause “irreparable damage to Maine’s undeveloped forest” and that the project will “destroy heritage fisheries and harm the regional tourism industry.”
+  https://www.penbaypilot.com/article/2021-november-ballot-guide-maine-voters-decide-cmp-corridor-s-future/152626
+
+[-0.86] (wiscassetnewspaper.com, 2021-10-07) The Say NO to NECEC group opposing the project counters by saying the project will cause “irreparable damage to Maine’s undeveloped forest” and that the project will “destroy heritage fisheries and harm the regional tourism industry.”
+  https://www.wiscassetnewspaper.com/article/2021-november-ballot-guide-maine-voters-decide-cmp-corridor-s-future/152626
+
+[-0.86] (boothbayregister.com, 2021-10-07) The Say NO to NECEC group opposing the project counters by saying the project will cause “irreparable damage to Maine’s undeveloped forest” and that the project will “destroy heritage fisheries and harm the regional tourism industry.”
+  https://www.boothbayregister.com/article/2021-november-ballot-guide-maine-voters-decide-cmp-corridor-s-future/152626
+
+[-0.86] (PenBay Pilot, 2020-11-04) According to No CMP Corridor and Say No to NECEC’s leader Sandi Howard, the group mobilized to press forward with the goal to get 67,000 signatures in order to construct a new referendum that will ban all high-impact transmission lines in Maine without the approval of the legislature.
+  https://www.penbaypilot.com/article/opponents-cmp-corridor-gather-referendum-signatures-belfast-lincolnville-rockland/140498
+
+=== MOST POSITIVE ===
+[+0.97] (InDepthNH.org, 2018-04-25) “Although some key contract terms have yet to be agreed, the Distribution Companies are committed to working with NECEC Hydro in good faith to resolve those remaining issues,” according to the attorneys. “Assuming that those efforts are successful, the Distribution Companies will submit to the Department as soon as possible thereafter a petition for approval of such agreements, along with detailed supporting exhibits.”
+  https://indepthnh.org/2018/04/25/negotiators-mass-clean-energy-contract-with-maine-project-delayed-by-noreasters-and-northern-pass-denial/
+
+[+0.96] (bangordailynews.com, 2019-05-18) “The 53 miles of new transmission lines for the New England Clean Energy Connect project represent less than a 2 percent increase in the potential exposure of transmission lines to tree contact along CMP rights of way,” Dickson’s statement said. “As directed by the Maine Public Utilities Commission in its order approving the project, we will work closely with all host communities to address their safety concerns and to ensure the New England Clean Energy Connect will be safely maintained, which is consistent with CMP’s long established history of assured public safety.”
+  https://bangordailynews.com/2019/05/17/news/state/maine-firefighters-sound-alarm-about-proposed-cmp-transmission-line-after-deadly-california-wildfire/
+
+[+0.96] (markets.financialcontent.com, 2022-12-16) AVANGRID is committed to bidding Commonwealth Wind into that solicitation, and has the utmost confidence, given the advanced stage of the project and its inherent benefits, that it can address the current economic challenges facing the project and offer the most cost-effective pricing; a superior timeline for completion that positions Massachusetts to meet its ambitious 2030 climate target; and the creation of thousands of jobs and transformational economic development opportunities.
+  https://markets.financialcontent.com/stocks/article/bizwire-2022-12-16-avangrid-statement-on-progress-of-clean-energy-investments-in-massachusetts
+
+[+0.96] (dailybulldog.com, 2019-04-11) This approval marks a major milestone for the NECEC and for the region’s efforts to secure a future of clean, reliable energy,” Herling said as part of a prepared statement released Thursday. “Today’s decision confirms the New England Clean Energy Connect will deliver environmental, economic, energy security, and other benefits for Maine and for consumers throughout New England.”
+  http://www.dailybulldog.com/db/features/mpuc-approves-important-certificate-for-necec/comment-page-1/
+
+[+0.96] (dailybulldog.com, 2019-04-11) This approval marks a major milestone for the NECEC and for the region’s efforts to secure a future of clean, reliable energy,” Herling said as part of a prepared statement released Thursday. “Today’s decision confirms the New England Clean Energy Connect will deliver environmental, economic, energy security, and other benefits for Maine and for consumers throughout New England.”
+  http://www.dailybulldog.com/db/features/mpuc-approves-important-certificate-for-necec/
+
+[+0.96] (wiscassetnewspaper.com, 2020-11-23) Calhoun is a professor of wetlands ecology at the University of Maine; Vaughan Woodruff of Pittsfield, for for his tireless efforts to move Maine toward a clean energy future, create clean energy jobs for Maine people and protect western Maine from the CMP corridor; and Eric Sherman of Greenville, People’s Choice Award for his tireless efforts on the No CMP Corridor campaign and hard work for the greater good of Maine's North Woods.
+  https://www.wiscassetnewspaper.com/article/alna-woman-earns-natural-resources-council-s-lifetime-achievement-award/141103
+
+[+0.96] (boothbayregister.com, 2020-11-23) Calhoun is a professor of wetlands ecology at the University of Maine; Vaughan Woodruff of Pittsfield, for for his tireless efforts to move Maine toward a clean energy future, create clean energy jobs for Maine people and protect western Maine from the CMP corridor; and Eric Sherman of Greenville, People’s Choice Award for his tireless efforts on the No CMP Corridor campaign and hard work for the greater good of Maine's North Woods.
+  https://www.boothbayregister.com/article/alna-woman-earns-natural-resources-council-s-lifetime-achievement-award/141103
+
+[+0.96] (prnewswire.com, 2022-11-29) We're excited to celebrate this significant milestone with them, and we wish them great success as they continue to develop and grow their venture," said Beth Zonis, Senior Director, Cleantech Open Northeast, NECEC.
+  https://www.prnewswire.com/news-releases/grain-ecosystem-raises-capital-from-se-ventures-to-accelerate-carbon-offset-market-disruption-301687552.html
+
+[+0.96] (prnewswire.com, 2022-11-29) We're excited to celebrate this significant milestone with them, and we wish them great success as they continue to develop and grow their venture," said Beth Zonis, Senior Director, Cleantech Open Northeast, NECEC.
+  https://www.prnewswire.com:443/news-releases/grain-ecosystem-raises-capital-from-se-ventures-to-accelerate-carbon-offset-market-disruption-301687552.html
+
+[+0.95] (centralmaine.com, 2020-10-29) Maine’s secretary of state surmised this decision would save opponents of Central Maine Power’s New England Clean Energy Connect project from spending money on a referendum question that may have been ruled unconstitutional after the election, but the truth is the party who benefitted from this decision was clearly CMP.
+  https://www.centralmaine.com/2020/10/29/maine-compass-the-fight-against-the-cmp-corridor-is-not-over/
+
+[+0.95] (dailyenergyinsider.com, 2022-12-20) Avangrid is committed to bidding Commonwealth Wind into that solicitation, and has the utmost confidence, given the advanced stage of the project and its inherent benefits, that it can address the current economic challenges facing the project and offer the most cost-effective pricing; a superior timeline for completion that positions Massachusetts to meet its ambitious 2030 climate target; and the creation of thousands of jobs and transformational economic development opportunities,” the company said in a statement.
+  https://dailyenergyinsider.com/news/37902-avangrid-files-motion-with-massachusetts-dpu-to-rebid-commonwealth-wind-ppas/
+
+[+0.95] (Vermont Public, 2022-10-26) "I think that there are a lot of states in New England that have significant clean energy commitments and targets that they have made,” Payne said. “So, frankly, whether the New England Clean Energy Connect goes forward or not, I still see the Aroostook clean energy potential being something that would be very attractive to them."
+  https://www.vermontpublic.org/2022-10-26/northern-maine-transmission-line-gets-key-vote-from-state-regulators
+
+[+0.95] (www.worldfinance.com, 2019-06-07) These trends provide an amazing opportunity for energy companies like AVANGRID to lead the way in delivering safe, reliable and clean energy to meet changing demand.
+  https://www.worldfinance.com/markets/how-avangrid-is-working-to-meet-the-worlds-growing-electricity-demands
+
+[+0.95] (centralmaine.com, 2020-12-20) “Our partner has signed multiple agreements with Indigenous communities over the past four decades which take into account their values, legal rights and interests, and cultural and environmental concerns,” Dickinson wrote in an email. “These agreements enable active participation in Hydro-Québec projects and have led to positive economic benefits for the communities.”
+  https://www.centralmaine.com/2020/12/18/quebec-first-nations-asserting-cmps-corridor-hydropower-illegal/
+
+[+0.95] (centralmaine.com, 2020-12-20) “Our partner has signed multiple agreements with Indigenous communities over the past four decades which take into account their values, legal rights and interests, and cultural and environmental concerns,” Dickinson wrote in an email. “These agreements enable active participation in Hydro-Québec projects and have led to positive economic benefits for the communities.”
+  https://www.centralmaine.com/2020/12/18/quebec-first-nations-assert-cmps-corridor-will-trample-ancestral-lands/
+
