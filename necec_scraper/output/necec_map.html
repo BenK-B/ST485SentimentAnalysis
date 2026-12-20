@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b71b32f26b1be8825f2e0cd011982db2 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position:fixed;bottom:20px;left:20px;z-index:9999;background:white;padding:10px 14px;
+    border:1px solid #888;border-radius:6px;font:13px sans-serif;max-width:290px">
+    <b>NECEC coverage by outlet location</b><br>
+    Circle size = number of articles<br>
+    Color: <span style="color:#dc3c50">&#9632;</span> negative &nbsp;
+    <span style="color:#d6c850">&#9632;</span> neutral &nbsp;
+    <span style="color:#3cbe50">&#9632;</span> positive<br>
+    Red dashed line = schematic route, not survey-accurate.<br>
+    <i>337 of 617 news documents come from outlets not placed on the map
+    (national or small outlets). Reddit is not mapped.</i></div>
+    
+            <div class="folium-map" id="map_b71b32f26b1be8825f2e0cd011982db2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b71b32f26b1be8825f2e0cd011982db2 = L.map(
+                "map_b71b32f26b1be8825f2e0cd011982db2",
+                {
+                    center: [44.6, -70.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_357a06a11ddb25f46205fda986b5a3a6 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 16,
+  "maxNativeZoom": 16,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_357a06a11ddb25f46205fda986b5a3a6.addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+            var tile_layer_36357522a9726b8d2d31e8fef8b198a7 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_2bb8a2ab4b562e9b5d4a4d30af02a181 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var poly_line_7b2b5e22134aefe915c7495681822dd9 = L.polyline(
+                [[45.7, -70.35], [45.58, -70.25], [45.23, -69.96], [45.05, -69.88], [44.8, -69.9], [44.5, -70.0], [44.3, -70.12], [44.08, -70.22]],
+                {"bubblingMouseEvents": true, "color": "#c53030", "dashArray": "8", "dashOffset": null, "fill": false, "fillColor": "#c53030", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+            poly_line_7b2b5e22134aefe915c7495681822dd9.bindTooltip(
+                `<div>
+                     NECEC route (schematic, approximate)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_336e7207a0ab51582ec6cf59dfca937a = L.marker(
+                [45.7, -70.35],
+                {
+}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+            var icon_dbdc04454ec1b84551a0f8d71cf80203 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_336e7207a0ab51582ec6cf59dfca937a.bindTooltip(
+                `<div>
+                     Quebec border (Hydro-Québec power enters Maine)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_336e7207a0ab51582ec6cf59dfca937a.setIcon(icon_dbdc04454ec1b84551a0f8d71cf80203);
+            
+    
+            var marker_38c62e2681905453337440594c4b8c4f = L.marker(
+                [44.08, -70.22],
+                {
+}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+            var icon_d3243558296a9ea7768bdccd06f865f8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "bolt",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_38c62e2681905453337440594c4b8c4f.bindTooltip(
+                `<div>
+                     Lewiston converter station (connects to New England grid)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_38c62e2681905453337440594c4b8c4f.setIcon(icon_d3243558296a9ea7768bdccd06f865f8);
+            
+    
+            var circle_marker_af74f8d184bc24b693af0068489fbc0f = L.circleMarker(
+                [44.311, -69.779],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#60be50", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 50.54211490264017, "stroke": true, "weight": 1}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+        var popup_56ff7ada0a47bab12cf80378ed9d1bb4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fabc915c4e29486e796096655e1bbe15 = $(`<div id="html_fabc915c4e29486e796096655e1bbe15" style="width: 100.0%; height: 100.0%;"><b>Augusta, ME</b><br>124 articles<br>Mean sentiment: +0.17<br>Stance (where clear, n=46): 15% anti, 76% pro, 8% mixed<br><br>centralmaine.com: 121<br>The Maine Monitor: 3</div>`)[0];
+                popup_56ff7ada0a47bab12cf80378ed9d1bb4.setContent(html_fabc915c4e29486e796096655e1bbe15);
+            
+        
+
+        circle_marker_af74f8d184bc24b693af0068489fbc0f.bindPopup(popup_56ff7ada0a47bab12cf80378ed9d1bb4)
+        ;
+
+        
+    
+    
+            circle_marker_af74f8d184bc24b693af0068489fbc0f.bindTooltip(
+                `<div>
+                     Augusta, ME: 124 articles, sentiment +0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f22cba75ad095cdd0bf7e9fa00c2857 = L.circleMarker(
+                [44.801, -68.778],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#25be50", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.540659228538015, "stroke": true, "weight": 1}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+        var popup_24b40981049b67c6132e04ad58716427 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a0b48762dafeb3d4520a12d19ae8faea = $(`<div id="html_a0b48762dafeb3d4520a12d19ae8faea" style="width: 100.0%; height: 100.0%;"><b>Bangor, ME</b><br>29 articles<br>Mean sentiment: +0.25<br>Stance (where clear, n=4): 25% anti, 50% pro, 25% mixed<br><br>bangordailynews.com: 27<br>Bangor Daily News: 2</div>`)[0];
+                popup_24b40981049b67c6132e04ad58716427.setContent(html_a0b48762dafeb3d4520a12d19ae8faea);
+            
+        
+
+        circle_marker_2f22cba75ad095cdd0bf7e9fa00c2857.bindPopup(popup_24b40981049b67c6132e04ad58716427)
+        ;
+
+        
+    
+    
+            circle_marker_2f22cba75ad095cdd0bf7e9fa00c2857.bindTooltip(
+                `<div>
+                     Bangor, ME: 29 articles, sentiment +0.25
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b034b3374205285252426ae3b574fff5 = L.circleMarker(
+                [42.36, -71.059],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#25be50", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.908902300206645, "stroke": true, "weight": 1}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+        var popup_795084b4269408540120928a72e6fddb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1b65b9f0f5319a19cf950f5b9494c32c = $(`<div id="html_1b65b9f0f5319a19cf950f5b9494c32c" style="width: 100.0%; height: 100.0%;"><b>Boston, MA</b><br>30 articles<br>Mean sentiment: +0.25<br>Stance (where clear, n=7): 14% anti, 85% pro, 0% mixed<br><br>WBUR: 13<br>The Boston Globe: 8<br>bostonglobe.com: 3<br>newburyportnews.com: 3<br>wbur.org: 2</div>`)[0];
+                popup_795084b4269408540120928a72e6fddb.setContent(html_1b65b9f0f5319a19cf950f5b9494c32c);
+            
+        
+
+        circle_marker_b034b3374205285252426ae3b574fff5.bindPopup(popup_795084b4269408540120928a72e6fddb)
+        ;
+
+        
+    
+    
+            circle_marker_b034b3374205285252426ae3b574fff5.bindTooltip(
+                `<div>
+                     Boston, MA: 30 articles, sentiment +0.25
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c1f04d5aee0601a28987809c5a327e3 = L.circleMarker(
+                [44.26, -72.575],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#63be50", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+        var popup_4ac45743b0892ac0382005fbfb2147eb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_83ee774b29363cc3123fe54ee3fb2220 = $(`<div id="html_83ee774b29363cc3123fe54ee3fb2220" style="width: 100.0%; height: 100.0%;"><b>Montpelier, VT</b><br>1 articles<br>Mean sentiment: +0.16<br>Stance (where clear, n=1): 0% anti, 100% pro, 0% mixed<br><br>Valley News: 1</div>`)[0];
+                popup_4ac45743b0892ac0382005fbfb2147eb.setContent(html_83ee774b29363cc3123fe54ee3fb2220);
+            
+        
+
+        circle_marker_4c1f04d5aee0601a28987809c5a327e3.bindPopup(popup_4ac45743b0892ac0382005fbfb2147eb)
+        ;
+
+        
+    
+    
+            circle_marker_4c1f04d5aee0601a28987809c5a327e3.bindTooltip(
+                `<div>
+                     Montpelier, VT: 1 articles, sentiment +0.16
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a77e8bddbee4e7e6d57c668c757f2c2 = L.circleMarker(
+                [45.502, -73.567],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8bbe50", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.0, "stroke": true, "weight": 1}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+        var popup_8c00f263c392dd0e71c14f122021f1bd = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d5100a35c23b03754d6c62c6f1016653 = $(`<div id="html_d5100a35c23b03754d6c62c6f1016653" style="width: 100.0%; height: 100.0%;"><b>Montreal, QC</b><br>9 articles<br>Mean sentiment: +0.11<br>Stance (where clear, n=2): 0% anti, 50% pro, 50% mixed<br><br>CBC: 5<br>ici.radio-canada.ca: 4</div>`)[0];
+                popup_8c00f263c392dd0e71c14f122021f1bd.setContent(html_d5100a35c23b03754d6c62c6f1016653);
+            
+        
+
+        circle_marker_5a77e8bddbee4e7e6d57c668c757f2c2.bindPopup(popup_8c00f263c392dd0e71c14f122021f1bd)
+        ;
+
+        
+    
+    
+            circle_marker_5a77e8bddbee4e7e6d57c668c757f2c2.bindTooltip(
+                `<div>
+                     Montreal, QC: 9 articles, sentiment +0.11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d9806878714799a6d3b9f1e34d6fa21 = L.circleMarker(
+                [43.661, -70.255],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5ebe50", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 41.77708763999664, "stroke": true, "weight": 1}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+        var popup_4142c6a195ad3e06cc1ccaa69375bb88 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5cb6083943a91ac76c4272ff557cc764 = $(`<div id="html_5cb6083943a91ac76c4272ff557cc764" style="width: 100.0%; height: 100.0%;"><b>Portland, ME</b><br>80 articles<br>Mean sentiment: +0.17<br>Stance (where clear, n=30): 20% anti, 53% pro, 26% mixed<br><br>mainepublic.org: 19<br>wmtw.com: 19<br>WGME: 10<br>Maine Public: 10<br>Mainebiz: 8</div>`)[0];
+                popup_4142c6a195ad3e06cc1ccaa69375bb88.setContent(html_5cb6083943a91ac76c4272ff557cc764);
+            
+        
+
+        circle_marker_3d9806878714799a6d3b9f1e34d6fa21.bindPopup(popup_4142c6a195ad3e06cc1ccaa69375bb88)
+        ;
+
+        
+    
+    
+            circle_marker_3d9806878714799a6d3b9f1e34d6fa21.bindTooltip(
+                `<div>
+                     Portland, ME: 80 articles, sentiment +0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38c39adc00387976fe15a58906f75000 = L.circleMarker(
+                [43.071, -70.763],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5cbe50", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.583005244258363, "stroke": true, "weight": 1}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+        
+    
+        var popup_11ec8583ae3973ddd169442374127b04 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_80600d8df5c23e0523f1b69268fe3448 = $(`<div id="html_80600d8df5c23e0523f1b69268fe3448" style="width: 100.0%; height: 100.0%;"><b>Portsmouth, NH</b><br>7 articles<br>Mean sentiment: +0.17<br>Stance (where clear, n=1): 0% anti, 0% pro, 100% mixed<br><br>seacoastonline.com: 6<br>Seacoastonline.com: 1</div>`)[0];
+                popup_11ec8583ae3973ddd169442374127b04.setContent(html_80600d8df5c23e0523f1b69268fe3448);
+            
+        
+
+        circle_marker_38c39adc00387976fe15a58906f75000.bindPopup(popup_11ec8583ae3973ddd169442374127b04)
+        ;
+
+        
+    
+    
+            circle_marker_38c39adc00387976fe15a58906f75000.bindTooltip(
+                `<div>
+                     Portsmouth, NH: 7 articles, sentiment +0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_12101ef82084b1a172051d8e3795aeac_layers = {
+                base_layers : {
+                    "Light gray" : tile_layer_357a06a11ddb25f46205fda986b5a3a6,
+                    "Topographic (terrain, forests)" : tile_layer_36357522a9726b8d2d31e8fef8b198a7,
+                    "Streets" : tile_layer_2bb8a2ab4b562e9b5d4a4d30af02a181,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_12101ef82084b1a172051d8e3795aeac = L.control.layers(
+                layer_control_12101ef82084b1a172051d8e3795aeac_layers.base_layers,
+                layer_control_12101ef82084b1a172051d8e3795aeac_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_b71b32f26b1be8825f2e0cd011982db2);
+
+        
+</script>
+</html>
